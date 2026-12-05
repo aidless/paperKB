@@ -9,7 +9,7 @@
 .PHONY: eval integration
 
 eval:
-	python3 -X utf8 -m unittest tests.test_kb_search_unit -v
+	python3 -X utf8 -m unittest tests.test_kb_search_unit tests.test_mock_injection -v
 
 integration:
 	python3 -m pytest tests/test_kb_search.py -q

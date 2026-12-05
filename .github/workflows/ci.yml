@@ -69,7 +69,7 @@ jobs:
 
       # ─────────────────────────────────────────────────────────
       # Step 5: 跑 mock 单元测试
-      # 本地已知 8.5s, 给 2min (12x buffer) 足够
+      # 本地实测 ~0.6s (21 tests, 惰性 import 后; 修复前 ~19.5s), 给 2min 足够
       # 风险: 如果 mock 测试卡住 (e.g. 死锁), 2min 强制结束
       # ─────────────────────────────────────────────────────────
       - name: Run mock unit tests
@@ -79,7 +79,7 @@ jobs:
           TRANSFORMERS_OFFLINE: '1'
           PYTHONIOENCODING: 'utf-8'
         run: |
-          python -X utf8 -m unittest tests.test_kb_search_unit -v 2>&1 | tee unittest_output.log
+          python -X utf8 -m unittest tests.test_kb_search_unit tests.test_mock_injection -v 2>&1 | tee unittest_output.log
           echo "::notice::Mock unit tests completed"
 
       # ─────────────────────────────────────────────────────────

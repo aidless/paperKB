@@ -161,17 +161,27 @@ python dedup_and_reindex.py --dry-run
 ## 测试与复现
 
 ```bash
-# 单元测试（mock KB，CI 跑，~8.5s）
-python -X utf8 -m unittest tests.test_kb_search_unit -v
+# 单元测试（mock KB，CI 跑；21 项 ~0.6s，惰性 import 后）
+python -X utf8 -m unittest tests.test_kb_search_unit tests.test_mock_injection -v
 
 # 集成测试（需真实 KB，本地跑）
 python -X utf8 -m unittest tests.test_kb_search -v
 ```
 
 - 19 项单测来自 `tests/test_kb_search_unit.py`（mock 数据生成器在
-  `tests/_mocks.py`）。
+  `tests/_mocks.py`）；`tests/test_mock_injection.py` 另 2 项，钉住
+  「mock 注入路径不得 import sentence_transformers」。
 - CI（`.github/workflows/ci.yml`）跑单元测试 + 3 个脚本 import 烟雾测试 +
   全树语法检查，跳过需真实 KB 的集成测试。
+
+### 2026-12-05 回归修复（五问审计）
+
+`load_resources()` 原先在 `_model is None` 判断之前无条件
+`from sentence_transformers import SentenceTransformer`，导致 mock 单测也强制
+import torch/transformers（本机实测 30.07s）。修复后 mock 路径 0.69s 起，
+`make eval` 从 24.62s 降到 ~1.1s（21 tests，0.62s 用例时间）。RED 证据：修复前
+`tests.test_mock_injection` 2/2 报 `ModuleNotFoundError: ... None in sys.modules`；
+GREEN：21 tests OK，`eval/run_cases.py` 仍 20/20。
 
 ## 目录结构
 
@@ -183,6 +193,7 @@ merge_to_disk.py        # 增量索引原子合并到主索引（4 阶段，失�
 smart_rerank.py         # 重排序 + 查询扩展（expand_query / rerank_score）
 tests/
   test_kb_search_unit.py  # 19 项 mock 单测（CI）
+  test_mock_injection.py  # mock 注入不依赖 transformers（回归，CI）
   test_kb_search.py       # 集成测试（需真实 KB）
   _mocks.py               # mock 数据生成器
   simulate_ci_timeout.py  # 超时模拟（CI 验证）
