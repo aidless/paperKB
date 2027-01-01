@@ -33,7 +33,7 @@ jobs:
       # Step 1: 拉代码 (官方 action, 几乎不会卡, 但还是加保护)
       # ─────────────────────────────────────────────────────────
       - name: Checkout
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         timeout-minutes: 2
 
       # ─────────────────────────────────────────────────────────
@@ -143,7 +143,7 @@ jobs:
     # take effect until the branch is regenerated. Pinned, not latest.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           fetch-depth: 0
       - name: gitleaks (full history)
