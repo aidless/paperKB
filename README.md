@@ -21,7 +21,7 @@ paperKB 是五个本地脚本（搜索、健康检查、去重、合并、重排
 cite_gap_danger: 227
 cite_gap_warn: 230
 cite_kb_dir: 53
-cite_search_def: 380
+cite_search_def: 383
 cite_year_bonus: 133
 dry_run_exit: 0
 dry_run_main: byte_identical

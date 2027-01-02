@@ -157,6 +157,9 @@ def load_resources(model_timeout: float = DEFAULT_MODEL_TIMEOUT,
     global _model, _index, _paper_ids, _paper_ids_raw, _id_source, _conn
 
     if _model is None:
+        # Only pay the (slow) transformers/torch import when a real model is
+        # actually needed. Tests inject a mock model and must not require the
+        # heavy dependency or its ~20s import cost.
         from sentence_transformers import SentenceTransformer
         print(f'Loading model: {MODEL_NAME}...', end=' ', flush=True)
         t0 = time.time()
