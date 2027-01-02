@@ -21,3 +21,7 @@ jobs:
 # ci-hardening v2-desoft
       - name: Syntax check (compileall, blocking)
         run: python -m compileall -q .
+      - name: Recompute README numbers
+        run: |
+          python -m pip install --quiet numpy faiss-cpu
+          make check
